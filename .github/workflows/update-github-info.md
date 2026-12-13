@@ -1,49 +1,41 @@
 ---
 name: update-github-info
-description: Propose practical, source-backed updates to the GitHub Info page for Mona to review.
-intent: Keep the GitHub Info page useful to developers with concise guidance grounded in recent official GitHub updates.
+description: Draft website updates for Mona's GitHub Info site from official GitHub sources.
 on:
-  schedule:
-    - cron: "0 9 * * *"
   workflow_dispatch:
-permissions:
-  contents: read
-  pull-requests: read
-strict: true
-engine:
-  id: copilot
-  copilot-sdk: true
-  env:
-    COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
-network:
-  allowed:
-    - github.blog
-    - github.com
-tools:
-  bash: false
-  edit: true
-  web-fetch: true
+  schedule:
+    - cron: '17 9 * * *'
 safe-outputs:
   create-pull-request:
-    max: 1
-    draft: false
-    reviewers:
-      - mona
-    allowed-files:
-      - site/content/github-info.md
+    title-prefix: "[mona] "
+    draft: true
+    fallback-as-issue: false
+tools:
+  edit:
+  web-fetch:
+network:
+  allowed:
+    - github.com
+    - github.blog
+engine:
+   id: copilot
+   copilot-sdk: true
 ---
 
-# Update GitHub Info
+# Update Mona's GitHub Info website
 
-Read `notes/mona-notes.md` and the existing `site/content/github-info.md`. Fetch both:
+Read `notes/mona-notes.md` before making changes.
 
-- https://github.blog/latest/
-- https://github.blog/changelog/
+Use these sources:
+- `notes/mona-notes.md`
+- GitHub Blog: https://github.blog/latest/
+- GitHub Changelog: https://github.blog/changelog/
 
-Use the [Awesome Copilot workflow gallery](https://awesome-copilot.github.com/workflows/) only for supplementary inspiration; it is not an authoritative source for factual claims. Base every proposed fact on the official Blog or Changelog pages above and link the specific source in the page.
+Update `site/content/github-info.md` with concise,
+practical updates for readers and include source context when content comes
+from the GitHub Blog or GitHub Changelog.
 
-Choose only recent developments that give developers practical GitHub guidance. Keep additions short, preserve the page's useful existing content and structure, and do not invent details or make unsupported claims. Edit only `site/content/github-info.md`.
-
-If neither page supports a useful, non-duplicate update, use `noop` with a brief reason. If either required page cannot be fetched or the notes/page cannot be read, use `report_incomplete` and do not edit or open a pull request.
-
-When there is a worthwhile change, use the configured `create-pull-request` safe output to open one non-draft PR for Mona. Give it a concise title and body explaining the practical update and linking its Blog or Changelog sources. Do not write to GitHub directly or modify any other file.
+Open a pull request for Mona to review. 
+Use a pull request title that mentions Mona or GitHub Info. 
+Do not write directly to `main`;
+rely on `safe-outputs` with `create-pull-request`.
