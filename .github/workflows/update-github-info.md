@@ -18,7 +18,7 @@ network:
     - github.com
     - github.blog
     - awesome-copilot.github.com
-model: auto
+model: gpt-5.6-sol
 engine:
    id: copilot
    copilot-sdk: true
