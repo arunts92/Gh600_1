@@ -18,9 +18,11 @@ network:
     - github.com
     - github.blog
     - awesome-copilot.github.com
+model: auto
 engine:
    id: copilot
    copilot-sdk: true
+   model-routing: false
 ---
 
 # Update Mona's GitHub Info website
