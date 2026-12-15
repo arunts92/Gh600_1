@@ -37,8 +37,9 @@ Use these sources:
 
 Update `site/content/github-info.md` with concise,
 practical updates for readers and include source context when content comes
-from the GitHub Blog or GitHub Changelog. Web fetch the Awesome Copilot
-workflows page for relevant workflow inspiration.
+from the GitHub Blog or GitHub Changelog. Web fetch
+https://awesome-copilot.github.com/workflows/ for relevant workflow
+inspiration.
 
 Open a pull request for Mona to review. 
 Use a pull request title that mentions Mona or GitHub Info. 
